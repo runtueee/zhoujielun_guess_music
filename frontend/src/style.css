@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+  }
+
+  /* 纸纹：用 SVG 分形噪声生成的颗粒层，零图片文件，让纯色块变成"有质感的纸" */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d9d2c2;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #16151a;
+    outline-offset: 3px;
+  }
+
+  /* 选中文字用印泥红，细节处见印刷感 */
+  ::selection {
+    background: #a8341c;
+    color: #fbf9f3;
+  }
+}
+
+@layer components {
+  /* ---------- 版式原子 ---------- */
+  .kicker {
+    @apply font-sans text-[11px] uppercase tracking-kicker text-seal;
+  }
+  .headline {
+    @apply font-serif text-[30px] font-black leading-[1.24] tracking-[-0.01em] text-ink;
+  }
+  .label-sm {
+    @apply font-sans text-[10px] tracking-wide2 text-muted;
+  }
+  .num {
+    @apply font-num tabular-nums;
+  }
+
+  /* 双规则线：3px 粗 + 1px 细，印刷品的签名动作 */
+  .rule-double {
+    height: 7px;
+    border-top: 3px solid #16151a;
+    border-bottom: 1px solid #16151a;
+  }
+  .rule-thin {
+    @apply border-t border-rule;
+  }
+
+  /* ---------- 曲目单行（选择题） ---------- */
+  .track {
+    @apply flex w-full items-baseline gap-3.5 border-b border-dashed border-rule bg-transparent px-1 py-[11px] text-left transition-[padding,background-color,color] duration-150 ease-[cubic-bezier(0.2,0,0.2,1)];
+  }
+  .track:hover:not(:disabled) {
+    @apply px-3;
+    background-color: rgba(22, 21, 26, 0.035);
+  }
+  .track:active:not(:disabled) {
+    background-color: rgba(22, 21, 26, 0.07);
+  }
+  .track-idx {
+    @apply font-serif text-[13px] leading-none text-seal;
+  }
+  .track-name {
+    @apply font-serif text-[17px] leading-none text-ink;
+  }
+
+  .track-correct {
+    @apply my-0.5 border-b-transparent bg-ink px-3;
+  }
+  .track-correct .track-name {
+    @apply text-paper;
+  }
+  .track-correct .track-idx {
+    color: #d8a94c;
+  }
+  .track-wrong {
+    @apply my-0.5 border-b-transparent bg-seal px-3;
+  }
+  .track-wrong .track-name {
+    @apply text-paper;
+  }
+  .track-wrong .track-idx {
+    color: rgba(251, 249, 243, 0.6);
+  }
+  .track-dim {
+    @apply opacity-45;
+  }
+
+  /* ---------- 按钮 ---------- */
+  .btn-ink {
+    @apply w-full border-[1.5px] border-ink bg-ink px-6 py-3.5 font-serif text-[15px] font-bold tracking-[0.22em] text-paper transition-opacity duration-150 ease-[cubic-bezier(0.2,0,0.2,1)];
+  }
+  .btn-ink:hover:not(:disabled) {
+    opacity: 0.86;
+  }
+  .btn-ink:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn-ink:disabled {
+    @apply cursor-not-allowed border-rule bg-transparent text-faint opacity-100;
+  }
+
+  .btn-quiet {
+    @apply border-b border-ink pb-0.5 text-[13px] text-ink transition-colors duration-150 ease-[cubic-bezier(0.2,0,0.2,1)];
+  }
+  .btn-quiet:hover {
+    @apply border-seal text-seal;
+  }
+
+  /* ---------- 模式 / 难度选择 ---------- */
+  .seg {
+    @apply flex-1 border-[1.5px] px-4 py-2.5 text-center transition-colors duration-150 ease-[cubic-bezier(0.2,0,0.2,1)];
+  }
+  .seg-on {
+    @apply border-ink bg-ink text-paper;
+  }
+  .seg-off {
+    @apply border-rule bg-transparent text-muted hover:border-ink hover:text-ink;
+  }
+
+  .footnote {
+    @apply font-sans text-[10.5px] leading-relaxed tracking-wide2 text-faint;
+  }
+}

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Jay_guess · 三套视觉方向样张</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #3b3b3d;
+    padding: 46px 40px;
+    font-family: "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .row { display: flex; gap: 26px; justify-content: center; align-items: flex-start; }
+  .col { width: 380px; }
+  .tag {
+    display: inline-block; margin-bottom: 12px; padding: 5px 11px;
+    font-size: 11px; letter-spacing: .18em; color: #d8d8d8;
+    border: 1px solid #5c5c5f; border-radius: 2px;
+  }
+  .tag b { color: #fff; font-weight: 600; }
+  .frame { width: 380px; height: 812px; overflow: hidden; position: relative; }
+
+  /* ============================================================
+     A · 铅字报  Editorial / Letterpress
+     ============================================================ */
+  .A { background: #FBF9F3; color: #16151A; font-family: "Songti SC", Georgia, serif; padding: 26px 30px; }
+  .A .masthead { display: flex; justify-content: space-between; align-items: baseline; }
+  .A .brand { font-size: 13px; letter-spacing: .34em; text-transform: uppercase; }
+  .A .issue { font-size: 11px; color: #6E6A61; letter-spacing: .1em; }
+  .A .rules { margin: 9px 0 0; border-top: 3px solid #16151A; }
+  .A .rules + .rules { margin-top: 3px; border-top: 1px solid #16151A; }
+  .A .kicker { margin-top: 26px; font-size: 11px; letter-spacing: .3em; color: #A8341C; }
+  .A h2 { margin-top: 10px; font-size: 30px; line-height: 1.22; letter-spacing: -.01em; font-weight: 900; }
+  .A .hud { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; padding: 9px 0; border-top: 1px solid #D9D2C2; border-bottom: 1px solid #D9D2C2; }
+  .A .hearts { display: flex; gap: 5px; }
+  .A .combo { font-size: 13px; color: #6E6A61; letter-spacing: .06em; }
+  .A .combo b { color: #A8341C; font-size: 16px; }
+  .A .score { font-size: 15px; }
+  .A .score small { font-size: 11px; color: #6E6A61; }
+  .A .player { display: flex; flex-direction: column; align-items: center; margin-top: 34px; }
+  .A .dial { width: 104px; height: 104px; position: relative; }
+  .A .dial svg { width: 100%; height: 100%; }
+  .A .dial .t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .A .dial .t b { font-size: 26px; font-weight: 700; }
+  .A .dial .t span { font-size: 10px; color: #6E6A61; letter-spacing: .24em; margin-top: 2px; }
+  .A .spinlabel { margin-top: 14px; font-size: 12px; letter-spacing: .2em; color: #6E6A61; }
+  .A .reroll { margin-top: 16px; font-size: 13px; border-bottom: 1px solid #16151A; padding-bottom: 2px; }
+  .A .reroll::before { content: "※"; margin-right: 7px; color: #A8341C; }
+  .A .reroll::after { content: "※"; margin-left: 7px; color: #A8341C; }
+  .A ol { list-style: none; margin-top: 30px; }
+  .A li { display: flex; align-items: baseline; gap: 14px; padding: 15px 2px; border-bottom: 1px dashed #D9D2C2; font-size: 18px; }
+  .A li:first-child { border-top: 1px dashed #D9D2C2; }
+  .A li i { font-style: normal; font-size: 13px; color: #A8341C; width: 16px; }
+  .A li.pick { background: #16151A; color: #FBF9F3; margin: 0 -10px; padding-left: 12px; padding-right: 12px; }
+  .A li.pick i { color: #E8B549; }
+  .A .foot { position: absolute; bottom: 22px; left: 30px; right: 30px; display: flex; justify-content: space-between; font-size: 10px; color: #8D877A; letter-spacing: .12em; }
+
+  /* ============================================================
+     B · 黑胶内页  Vinyl Sleeve
+     ============================================================ */
+  .B { background: #0E0E10; color: #F4F1EA; font-family: "Avenir Next Condensed", "Helvetica Neue", sans-serif; padding: 26px 30px; }
+  .B .masthead { display: flex; justify-content: space-between; align-items: center; }
+  .B .brand { font-size: 12px; letter-spacing: .42em; color: #D8A94C; }
+  .B .issue { font-size: 10px; letter-spacing: .22em; color: #7A7A80; }
+  .B .kicker { margin-top: 30px; font-size: 10px; letter-spacing: .38em; color: #7A7A80; }
+  .B h2 { margin-top: 8px; font-size: 32px; line-height: 1.14; letter-spacing: .01em; font-weight: 600; }
+  .B h2 em { font-style: normal; color: #D8A94C; }
+  .B .hud { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; padding: 9px 0; border-top: 1px solid #26262A; border-bottom: 1px solid #26262A; }
+  .B .hearts { display: flex; gap: 6px; }
+  .B .combo { font-size: 11px; letter-spacing: .16em; color: #7A7A80; }
+  .B .combo b { color: #D8A94C; font-size: 15px; letter-spacing: 0; }
+  .B .score { font-family: "SF Mono", Menlo, monospace; font-size: 13px; letter-spacing: .04em; }
+  .B .player { display: flex; flex-direction: column; align-items: center; margin-top: 30px; }
+  .B .disc { width: 152px; height: 152px; }
+  .B .spinlabel { margin-top: 16px; font-size: 10px; letter-spacing: .4em; color: #7A7A80; }
+  .B .reroll { margin-top: 14px; font-size: 12px; letter-spacing: .1em; color: #D8A94C; border-bottom: 1px solid #3a3324; padding-bottom: 3px; }
+  .B ol { list-style: none; margin-top: 28px; }
+  .B li { display: flex; align-items: center; gap: 14px; padding: 14px 14px; border: 1px solid #26262A; margin-bottom: 8px; font-size: 16px; letter-spacing: .02em; }
+  .B li i { font-family: "SF Mono", Menlo, monospace; font-style: normal; font-size: 11px; color: #7A7A80; }
+  .B li.pick { border-color: #D8A94C; background: rgba(216,169,76,.07); }
+  .B li.pick i { color: #D8A94C; }
+  .B li s { margin-left: auto; text-decoration: none; font-size: 10px; letter-spacing: .2em; color: #7A7A80; }
+  .B .foot { position: absolute; bottom: 22px; left: 30px; right: 30px; display: flex; justify-content: space-between; font-size: 9px; color: #55555A; letter-spacing: .22em; }
+
+  /* ============================================================
+     C · 瑞士极简  Swiss / Grid
+     ============================================================ */
+  .C { background: #FFFFFF; color: #0A0A0A; font-family: "Hiragino Sans GB", -apple-system, sans-serif; padding: 24px 28px; }
+  .C .masthead { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid #0A0A0A; }
+  .C .brand { font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+  .C .issue { font-family: "Avenir Next Condensed", sans-serif; font-size: 11px; letter-spacing: .1em; color: #8A8A8A; }
+  .C .bigdigit { margin-top: 26px; font-family: "Avenir Next Condensed", sans-serif; font-size: 76px; font-weight: 700; line-height: .82; letter-spacing: -.04em; }
+  .C .bigdigit span { font-size: 20px; font-weight: 500; color: #C9C9C9; letter-spacing: 0; }
+  .C .caption { margin-top: 12px; font-size: 12px; letter-spacing: .02em; color: #8A8A8A; }
+  .C .hud { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 20px; padding-bottom: 9px; border-bottom: 1px solid #E4E4E4; }
+  .C .hearts { display: flex; gap: 5px; }
+  .C .combo { font-family: "Avenir Next Condensed", sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+  .C .combo.warm { color: #E8590C; }
+  .C .combo small { font-size: 10px; font-weight: 500; letter-spacing: .2em; color: #8A8A8A; margin-right: 5px; }
+  .C .score { font-size: 12px; color: #8A8A8A; }
+  .C .score b { color: #0A0A0A; font-family: "Avenir Next Condensed", sans-serif; font-size: 19px; }
+  .C .player { display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+  .C .dial { width: 78px; height: 78px; flex: none; position: relative; }
+  .C .dial svg { width: 100%; height: 100%; }
+  .C .dial .tri { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .C .meta { flex: 1; }
+  .C .meta b { font-family: "Avenir Next Condensed", sans-serif; font-size: 22px; letter-spacing: -.01em; display: block; }
+  .C .meta span { font-size: 11px; color: #8A8A8A; }
+  .C .reroll { margin-top: 18px; font-size: 12px; color: #0A0A0A; border-bottom: 1px solid #0A0A0A; display: inline-block; padding-bottom: 2px; }
+  .C ol { list-style: none; margin-top: 30px; border-top: 1px solid #0A0A0A; }
+  .C li { display: flex; align-items: center; gap: 16px; padding: 17px 0; border-bottom: 1px solid #E4E4E4; }
+  .C li i { font-family: "Avenir Next Condensed", sans-serif; font-style: normal; font-size: 15px; font-weight: 600; color: #C9C9C9; width: 26px; }
+  .C li span { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
+  .C li.pick { background: #0A0A0A; color: #fff; padding-left: 10px; padding-right: 10px; margin: 0 -10px; border-bottom-color: #0A0A0A; }
+  .C li.pick i { color: #fff; opacity: .5; }
+  .C .foot { position: absolute; bottom: 22px; left: 28px; right: 28px; font-size: 10px; color: #B4B4B4; }
+</style>
+</head>
+<body>
+<div class="row">
+
+  <!-- ======================= A ======================= -->
+  <div class="col">
+    <div class="tag"><b>A</b> · 铅字报 Editorial</div>
+    <div class="frame A">
+      <div class="masthead">
+        <div class="brand">Jay Guess</div>
+        <div class="issue">第 1 题 / 共 152</div>
+      </div>
+      <div class="rules"></div>
+      <div class="rules"></div>
+
+      <div class="kicker">试 听 · 寻 曲</div>
+      <h2>听一段，<br />认出它叫什么</h2>
+
+      <div class="hud">
+        <div class="hearts">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="#A8341C"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="#A8341C"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="none" stroke="#C4BCA9" stroke-width="1.6"/><path d="M12.2 8.6 10.8 12l1.8 1.5-1.1 3.1" fill="none" stroke="#C4BCA9" stroke-width="1.1"/></svg>
+        </div>
+        <div class="combo">连胜 <b>×3</b></div>
+        <div class="score">650 <small>分</small></div>
+      </div>
+
+      <div class="player">
+        <div class="dial">
+          <svg viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="50" fill="none" stroke="#D9D2C2" stroke-width="1"/>
+            <circle cx="52" cy="52" r="44" fill="none" stroke="#16151A" stroke-width="1.6" stroke-linecap="round"
+                    stroke-dasharray="276.5" stroke-dashoffset="165.9" transform="rotate(-90 52 52)"/>
+          </svg>
+          <div class="t"><b>5</b><span>秒</span></div>
+        </div>
+        <div class="spinlabel">正 在 播 放</div>
+        <div class="reroll">听不清？换一段音频</div>
+      </div>
+
+      <ol>
+        <li><i>一</i>东风破</li>
+        <li class="pick"><i>二</i>阳光宅男</li>
+        <li><i>三</i>扯</li>
+        <li><i>四</i>听妈妈的话</li>
+      </ol>
+
+      <div class="foot"><span>按数字键 1–4 作答</span><span>共 152 首</span></div>
+    </div>
+  </div>
+
+  <!-- ======================= B ======================= -->
+  <div class="col">
+    <div class="tag"><b>B</b> · 黑胶内页 Vinyl</div>
+    <div class="frame B">
+      <div class="masthead">
+        <div class="brand">JAY GUESS</div>
+        <div class="issue">SIDE A · TRACK 07</div>
+      </div>
+
+      <div class="kicker">N O W &nbsp; S P I N N I N G</div>
+      <h2>听一段，<br /><em>认出它</em></h2>
+
+      <div class="hud">
+        <div class="hearts">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="#D8A94C"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="#D8A94C"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="none" stroke="#4A4A50" stroke-width="1.6"/><path d="M12.2 8.6 10.8 12l1.8 1.5-1.1 3.1" fill="none" stroke="#4A4A50" stroke-width="1.1"/></svg>
+        </div>
+        <div class="combo">COMBO <b>×3</b></div>
+        <div class="score">650 <span style="color:#7A7A80">/ 152</span></div>
+      </div>
+
+      <div class="player">
+        <svg class="disc" viewBox="0 0 152 152">
+          <defs>
+            <radialGradient id="vg" cx="34%" cy="28%">
+              <stop offset="0%" stop-color="#3C3C43"/>
+              <stop offset="100%" stop-color="#08080A"/>
+            </radialGradient>
+          </defs>
+          <circle cx="76" cy="76" r="74" fill="url(#vg)"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".055" stroke-width=".6">
+            <circle cx="76" cy="76" r="68"/><circle cx="76" cy="76" r="63"/>
+            <circle cx="76" cy="76" r="58"/><circle cx="76" cy="76" r="53"/>
+            <circle cx="76" cy="76" r="48"/><circle cx="76" cy="76" r="43"/>
+            <circle cx="76" cy="76" r="38"/>
+          </g>
+          <circle cx="76" cy="76" r="74" fill="none" stroke="#D8A94C" stroke-width="1.6" stroke-linecap="round"
+                  stroke-dasharray="464.9" stroke-dashoffset="279" transform="rotate(-90 76 76)"/>
+          <circle cx="76" cy="76" r="26" fill="#D8A94C"/>
+          <text x="76" y="66" text-anchor="middle" font-size="7" letter-spacing="1.6" fill="#5A4310" font-family="Avenir Next Condensed, sans-serif">SIDE A</text>
+          <text x="76" y="86" text-anchor="middle" font-size="19" font-weight="700" fill="#0E0E10" font-family="Avenir Next Condensed, sans-serif">07</text>
+          <circle cx="76" cy="76" r="3.4" fill="#0E0E10"/>
+          <circle cx="76" cy="76" r="1.6" fill="#D8A94C"/>
+        </svg>
+        <div class="spinlabel">N O W &nbsp; P L A Y I N G</div>
+        <div class="reroll">↻ 听不清？换一段</div>
+      </div>
+
+      <ol>
+        <li><i>01</i>东风破<s>4:14</s></li>
+        <li class="pick"><i>02</i>阳光宅男<s>3:52</s></li>
+        <li><i>03</i>扯<s>4:02</s></li>
+        <li><i>04</i>听妈妈的话<s>4:25</s></li>
+      </ol>
+
+      <div class="foot"><span>PRESS 1 – 4 TO ANSWER</span><span>152 TRACKS</span></div>
+    </div>
+  </div>
+
+  <!-- ======================= C ======================= -->
+  <div class="col">
+    <div class="tag"><b>C</b> · 瑞士极简 Swiss</div>
+    <div class="frame C">
+      <div class="masthead">
+        <div class="brand">JAY GUESS</div>
+        <div class="issue">周杰伦猜歌</div>
+      </div>
+
+      <div class="bigdigit">01<span> / 152</span></div>
+      <div class="caption">听 5 秒，认出这首歌</div>
+
+      <div class="hud">
+        <div class="hearts">
+          <svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="#0A0A0A"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="#0A0A0A"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 20.4 4.9 13.3a4.7 4.7 0 0 1 6.7-6.6l.4.4.4-.4a4.7 4.7 0 0 1 6.7 6.6Z" fill="none" stroke="#D4D4D4" stroke-width="1.7"/><path d="M12.2 8.6 10.8 12l1.8 1.5-1.1 3.1" fill="none" stroke="#D4D4D4" stroke-width="1.2"/></svg>
+        </div>
+        <div class="combo warm"><small>COMBO</small>×3</div>
+        <div class="score"><b>650</b> 分</div>
+      </div>
+
+      <div class="player">
+        <div class="dial">
+          <svg viewBox="0 0 78 78">
+            <circle cx="39" cy="39" r="35" fill="none" stroke="#EDEDED" stroke-width="4"/>
+            <circle cx="39" cy="39" r="35" fill="none" stroke="#0A0A0A" stroke-width="4" stroke-linecap="butt"
+                    stroke-dasharray="219.9" stroke-dashoffset="131.9" transform="rotate(-90 39 39)"/>
+          </svg>
+          <div class="tri">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="#0A0A0A"/></svg>
+          </div>
+        </div>
+        <div class="meta">
+          <b>5″ 片段</b>
+          <span>点击试听 · 可换一段</span>
+        </div>
+      </div>
+      <div class="reroll">听不清？换一段音频</div>
+
+      <ol>
+        <li><i>01</i><span>东风破</span></li>
+        <li class="pick"><i>02</i><span>阳光宅男</span></li>
+        <li><i>03</i><span>扯</span></li>
+        <li><i>04</i><span>听妈妈的话</span></li>
+      </ol>
+
+      <div class="foot">按数字键 1–4 作答 · 支持简拼 qlx / 全拼 qilixiang</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

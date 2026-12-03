@@ -1,0 +1,21 @@
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / 前端产物
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# 本地 AI 工作指南（含个人服务器部署信息，仅本地保留）
+GEMINI.md
+sfx_compare.html
+
+# 曲库：体积大且非代码，由使用者自行放置（音效素材随仓库提供）
+backend/music/*
+!backend/music/README.md
